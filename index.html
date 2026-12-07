@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金融風暴研究檔案</title>
+<meta name="claude:search" content="A research archive of major financial crises and market crashes from 1929 to 2025, in Traditional Chinese. Each crisis shows its trigger, how it unfolded, the warning signs beforehand, the policy response and the lesson, with drawdown bars and a personal notes box. A warning-light panel compares today's market signals with past bubbles, like a market history field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical market-history archive, calm and exact
+   IDEA: an exchange control room's alarm board plus a case-file drawer
+   PICTURE: big warning readout + full-width drawdown strips, one per crash
+   COLOUR and TYPE: steel panel, black ink, alarm red accent; Inter Tight + Noto Sans TC
+   LAYOUT: readout 40% beside indicator strips; strips; framework; case files; sources */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#111416);--panel:light-dark(#d5dbe0,#1c2024);--card:light-dark(#fff,#16191c);--ink:light-dark(#0b0b10,#e9edf0);--mute:light-dark(#4d5761,#9aa5ae);--red:light-dark(#e8251a,#ff5a4c);--amb:light-dark(#b86e00,#ffb547);--ok:light-dark(#1f7a4a,#5fd39a);--line:light-dark(#c3cbd2,#2c3237)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans TC",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:6px 0 20px}
+.scroll{overflow-x:auto}a{color:inherit}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(32px,5vw,52px)}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px;margin-top:22px}
+.read{background:#0b0b10;color:#fff;border-radius:6px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+.read .n{font:700 clamp(64px,10vw,112px)/1 "Inter Tight",sans-serif;color:#ff4b3e}
+.read .n small{font-size:.35em;color:#c9d0d6}
+.read p{margin:8px 0 0;color:#c9d0d6;font-size:15px}
+.lamp{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff4b3e;margin-right:8px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.ind{display:grid;gap:8px}
+.ind div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border-radius:4px;padding:10px 12px;border-left:4px solid var(--c)}
+.ind i{width:12px;height:12px;border-radius:50%;background:var(--c);margin-top:6px}
+.ind b{display:block;font-size:15px}.ind span{color:var(--mute);font-size:14px}
+.ind em{font-style:normal;font-weight:600;font-size:14px;color:var(--c);white-space:nowrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.read{min-height:0}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <h1>金融風暴研究檔案</h1>
+  <p class="lede">每次的導火線都不一樣，但爆之前的累積過程很像：便宜的錢 → 槓桿 → 「這次不一樣」的故事 → 央行收緊 → 一個意外引爆 → 被迫賣出。這裡收錄 1929 到 2025 年的 15 次大跌，並和現在逐項對照。</p>
+  <div class="hero">
+   <div class="read">
+    <div><span class="lamp"></span>現在（2026 年 12 月）的警示燈</div>
+    <div class="n" id="redN">3<small> / 7 亮紅燈</small></div>
+    <p>估值、槓桿和集中度三項，都已經接近 1929 年或 2000 年的水準。還沒出現的是銀行體系出事和信用凍結，這兩項是 2008 年那種等級危機的必要條件。</p>
+   </div>
+   <div class="ind" id="ind"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.dd{background:var(--card);border-radius:6px;padding:8px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:7px 16px;cursor:pointer;border:0;background:none;width:100%;text-align:left;min-height:44px}
+.row:hover{background:var(--bg)}
+.row .t{font-size:15px;line-height:1.3}.row .t small{display:block;color:var(--mute);font-size:13px}
+.trk{height:18px;background:var(--bg);border-radius:2px;position:relative}
+.bar{height:100%;background:var(--red);border-radius:2px;transition:width .6s}
+.row .v{font:600 16px "Inter Tight",sans-serif;text-align:right;white-space:nowrap}
+.row .v small{display:block;font:400 13px Inter,sans-serif;color:var(--mute)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5em}.trk{grid-column:1/-1;grid-row:2}}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="band" id="chart">
+ <div class="wrap">
+  <h2>從高點跌了多少，又花多久才回來</h2>
+  <p class="lede">紅色長條是從高點到低點的最大跌幅，右側是回到前高所花的月數。點任何一列，可以打開那次危機的完整檔案。</p>
+  <div class="ctl" id="sort"></div>
+  <div class="dd" id="bars"></div>
+  <p class="note">數字是名目價格指數的約略值（不含股息），各次危機所用的指數不同，已標示在名稱下方。研究時請再用原始資料核對。</p>
+ </div>
+</section>
+
+<style>
+.fw{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;counter-reset:s}
+.steps div{background:var(--card);padding:16px;border-top:4px solid var(--ink)}
+.steps div:nth-child(4),.steps div:nth-child(5){border-top-color:var(--red)}
+.steps b{display:block;font:700 18px "Inter Tight","Noto Sans TC",sans-serif;margin-bottom:4px}
+.steps span{font-size:14px;color:var(--mute)}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.types div{background:var(--card);border-radius:4px;padding:14px}
+.types b{display:block}.types span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band fw">
+ <div class="wrap">
+  <h2>研究框架：泡沫的五個階段</h2>
+  <p class="lede">依據 Minsky 和 Kindleberger 的模型。研究每次危機時，先判斷它走到第幾階段，再看是哪一種類型。</p>
+  <div class="steps">
+   <div><b>1　位移</b><span>新技術、新政策或降息，帶來真實的新機會</span></div>
+   <div><b>2　繁榮</b><span>信用擴張，資產價格上漲，獲利跟得上</span></div>
+   <div><b>3　狂熱</b><span>價格脫離獲利，槓桿暴增，出現「這次不一樣」的說法</span></div>
+   <div><b>4　獲利了結</b><span>內行人先走，央行收緊，漲勢停滯</span></div>
+   <div><b>5　恐慌</b><span>一個意外引爆，追繳保證金，被迫拋售</span></div>
+  </div>
+  <div class="types">
+   <div><b>槓桿型</b><span>借錢買資產，1929、1990 台股、2015 中國</span></div>
+   <div><b>估值型</b><span>價格遠超過獲利，1973、2000</span></div>
+   <div><b>信用型</b><span>放款或銀行體系出事，2008、1990 日本、歐債</span></div>
+   <div><b>匯率／外債型</b><span>借外幣、固定匯率，1997 亞洲</span></div>
+   <div><b>通膨／升息型</b><span>利率上升壓低所有資產，1973、2022</span></div>
+   <div><b>外部衝擊型</b><span>戰爭、疫情、政策，2020、2025 關稅</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.files{display:grid;gap:10px}
+details.f{background:var(--card);border-radius:6px;border-left:5px solid var(--line)}
+details.f[open]{border-left-color:var(--red)}
+details.f summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px}
+details.f summary::-webkit-details-marker{display:none}
+.yr{font:700 22px "Inter Tight",sans-serif}
+.nm{font-weight:600;font-size:17px}.nm small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:2px 9px;margin-right:4px;white-space:nowrap}
+.dv{font:700 20px "Inter Tight",sans-serif;color:var(--red);white-space:nowrap}
+.body{padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
+.body h3{font-size:15px;color:var(--mute);margin:0 0 6px;font-family:Inter,"Noto Sans TC",sans-serif;font-weight:600}
+.body p{margin:0}.body ol,.body ul{margin:0;padding-left:1.2em}.body li{margin:3px 0}
+.full{grid-column:1/-1}
+.lesson{background:var(--bg);border-radius:4px;padding:12px 14px;font-weight:600}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--bg);resize:vertical}
+.done{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--red)}
+.chk{color:var(--ok);font-weight:600;font-size:14px}
+@media(max-width:700px){.body{grid-template-columns:1fr}details.f summary{grid-template-columns:3.6em minmax(0,1fr)}.dv{grid-column:2}}
+.prog{color:var(--mute);margin:0 0 12px}
+</style>
+<section class="band" id="files">
+ <div class="wrap">
+  <h2>危機檔案</h2>
+  <p class="lede">每份檔案包含導火線、過程、事前跡象、政策回應和教訓。下方可以寫研究筆記，筆記只存在你這台裝置的瀏覽器裡。</p>
+  <div class="ctl" id="filt"></div>
+  <p class="prog" id="prog"></p>
+  <div class="files" id="list"></div>
+ </div>
+</section>
+
+<style>
+.src{background:var(--panel);font-size:14px}.src li{margin:4px 0}.src p{color:var(--mute);max-width:75ch}
+</style>
+<footer class="band src">
+ <div class="wrap">
+  <h2>現況資料來源</h2>
+  <ul>
+   <li><a href="https://www.webull.com/news/15808520809795584">Motley Fool：S&amp;P 500 CAPE 自 2026 年 5 月起持續高於 40，6/1 達 42.84</a></li>
+   <li><a href="https://www.fool.com/investing/2026/05/31/stock-market-doing-something-unprecedented-history/">Motley Fool：1999 年 12 月 CAPE 高點 44.19，長期平均約 17.4</a></li>
+   <li><a href="https://247wallst.com/investing/2026/10/02/the-stock-market-has-done-this-only-once-before-in-the-last-156-years-what-happens-next-gets-ugly-fast/">24/7 Wall St.：FINRA 融資餘額 2026 年 6 月 1.502 兆美元</a></li>
+   <li><a href="https://www.moodys.com/web/en/us/site-assets/risk-assessments-within-private-credit.pdf">Moody's：私募信貸違約率含困境交換為 5.8%</a></li>
+   <li><a href="https://fortune.com/2026/11/18/ai-bubble-owen-lamont-70-percent-four-horsemen-stock-issuance-anthropic-ipo/">Fortune：Owen Lamont 認為 70% 機率已處於 AI 泡沫（2026/11）</a></li>
+   <li><a href="https://fortune.com/2026/02/23/is-there-stock-market-bubble-when-burst-like-dotcom-bubble/">Fortune：Capital Economics 預測泡沫在 2027 年破裂</a></li>
+  </ul>
+  <p>歷史數據是約略值，整理自公開的指數歷史資料。本頁只做研究整理，不是投資建議。標示為「待查」的指標，請自行補上最新數據。</p>
+ </div>
+</footer>
+
+<script>
+{
+const IND=[
+ {c:'var(--red)',k:'紅',t:'估值：Shiller CAPE 約 41～42',d:'2026 年 5 月起持續高於 40；1929 年約 32，2000 年 44.19'},
+ {c:'var(--red)',k:'紅',t:'槓桿：融資餘額 1.502 兆美元',d:'2026 年 6 月創紀錄，14 個月增加 77%，和 1929、2000、2008 前相似'},
+ {c:'var(--red)',k:'紅',t:'集中度：少數 AI 股撐住大盤',d:'有分析稱之為「集中型泡沫」，類似 1973 年的漂亮 50'},
+ {c:'var(--amb)',k:'黃',t:'影子信用：私募信貸壓力',d:'含困境交換的違約率 5.8%，但資金仍持續湧入'},
+ {c:'var(--amb)',k:'黃',t:'情緒：IPO 熱潮、泡沫論升溫',d:'Capital Economics 預測 2027 年破裂'},
+ {c:'var(--ok)',k:'綠',t:'銀行體系、信用凍結',d:'撰寫時未見大型銀行出事；這是 2008 年等級危機的必要條件'},
+ {c:'var(--mute)',k:'待查',t:'殖利率曲線、信用利差、Fed 動向',d:'歷次危機前常見曲線倒掛和利差擴大，請補上最新數據'}
+];
+document.getElementById('ind').innerHTML=IND.map(x=>`<div style="--c:${x.c}"><i></i><p style="margin:0"><b>${x.t}</b><span>${x.d}</span></p><em>${x.k}</em></div>`).join('');
+document.getElementById('redN').firstChild.textContent=IND.filter(x=>x.k==='紅').length;
+
+const C=[
+{id:'1929',y:1929,n:'大蕭條',ix:'道瓊工業指數',cat:['槓桿','信用'],dd:89,rec:302,
+ tr:'1929 年 10 月，股市在高融資之下崩跌（黑色星期四、黑色星期二）。',
+ p:['1920 年代信用擴張，散戶只用約 10% 保證金就能買股票','1928～29 年 Fed 升息，想壓抑投機','10 月崩盤，追繳保證金引發連環賣壓','1930～33 年銀行擠兌、接連倒閉，貨幣供給萎縮','保護主義關稅讓全球貿易一起萎縮'],
+ s:['融資買股盛行','CAPE 約 32，創當時新高','人人都在談股票','Fed 開始收緊'],
+ r:'初期 Fed 沒有救銀行，反而緊縮貨幣。1933 年後才有羅斯福新政、存款保險，並放棄金本位。',
+ tw:'',l:'槓桿加上銀行體系出事，衰退就會變成蕭條。央行「最後貸款人」的角色，就是從這次學來的。'},
+{id:'1973',y:1973,n:'石油危機與漂亮 50',ix:'S&P 500',cat:['估值','通膨／升息'],dd:48,rec:90,
+ tr:'1973 年 10 月 OPEC 石油禁運，油價約漲成四倍。',
+ p:['布列敦森林體系瓦解，美元和黃金脫鉤','「漂亮 50」龍頭成長股本益比被炒到 40～90 倍','石油禁運，通膨飆升','停滯性通膨侵蝕企業獲利','漂亮 50 多數腰斬'],
+ s:['少數龍頭股極高估值','通膨上升','貨幣體系劇變'],
+ r:'Fed 在抗通膨和救經濟之間搖擺，直到 1979 年 Volcker 大幅升息才止住通膨。',
+ tw:'',l:'通膨是估值的殺手。好公司如果買得太貴，也會套很久。'},
+{id:'1987',y:1987,n:'黑色星期一',ix:'S&P 500',cat:['估值','外部衝擊'],dd:34,rec:23,
+ tr:'1987/10/19，道瓊單日跌 22.6%，至今仍是最大單日跌幅。',
+ p:['崩盤前一年股市大漲','利率上升，市場擔心美元走弱和貿易赤字','「投資組合保險」程式在下跌時自動賣期貨','流動性瞬間消失，單日崩跌','Fed 宣布提供流動性，約兩年收復'],
+ s:['短期漲幅過大','債券殖利率快速上升','程式交易放大波動'],
+ r:'Greenspan 領導的 Fed 隔天就聲明會提供流動性，之後市場引入熔斷機制。',
+ tw:'台股當時在泡沫上升期，影響很短暫。',l:'沒有伴隨經濟衰退的崩盤，修復很快。機制性的賣壓會放大跌幅。'},
+{id:'1990tw',y:1990,n:'台股泡沫破裂',ix:'台灣加權指數',cat:['槓桿'],dd:80,rec:365,
+ tr:'1990 年資金緊縮，加上波斯灣危機使油價上漲，刺破泡沫。',
+ p:['1980 年代貿易順差，新台幣大幅升值，熱錢湧入','利率低、全民炒股，地下投資公司大量吸金','1990 年 2 月指數到 12,682 點','央行緊縮、取締地下投資公司，油價飆升','8 個月跌到 2,485 點'],
+ s:['成交量暴增','全民炒股、地下吸金','本益比極高'],
+ r:'政府一度護盤，但資金潮退去後無力回天。',
+ tw:'約 30 年後（2020 年）才重新站上 12,682 點。',l:'資金退潮時，最熱的市場跌得最深。'},
+{id:'1990jp',y:1990,n:'日本資產泡沫',ix:'日經 225',cat:['信用','槓桿'],dd:80,rec:410,
+ tr:'1989 年起日銀連續升息，並對不動產貸款實施總量管制。',
+ p:['1985 年廣場協議後日圓升值','日銀降息救出口，資金湧進股市和房市','1989 年底日經到 38,915 點','升息加上限貸，股價和房價雙雙崩跌','銀行壞帳沒有處理，進入「失落的三十年」'],
+ s:['地價和股價脫離基本面','銀行大量以不動產抵押放貸','日經本益比超過 60 倍'],
+ r:'政府遲遲不處理銀行壞帳，殭屍企業長期拖累經濟。',
+ tw:'',l:'資產泡沫加上銀行壞帳不處理，結果就是長期通縮。2024 年才收復 1989 年的高點。'},
+{id:'1997',y:1997,n:'亞洲金融風暴',ix:'韓國 KOSPI（約略）',cat:['匯率／外債'],dd:65,rec:24,
+ tr:'1997/7/2 泰國放棄釘住美元，泰銖崩跌。',
+ p:['東南亞高成長，吸引大量短期外債','固定匯率，外匯存底不足','投機客攻擊泰銖，泰國棄守','資金撤出，傳染到印尼、馬來西亞、韓國','IMF 紓困，但附帶緊縮條件'],
+ s:['經常帳赤字','短期外債大於外匯存底','房地產過熱','固定匯率'],
+ r:'IMF 提供紓困，要求升息和財政緊縮，短期內加深了衰退。',
+ tw:'台灣外匯存底充足，受創較輕。但 1998 年爆發本土型金融風暴，起因是企業交叉持股和股票質押。',l:'借短期外幣去投資長期本幣資產，是期限和幣別的雙重錯配。'},
+{id:'1998',y:1998,n:'LTCM 與俄羅斯違約',ix:'S&P 500',cat:['槓桿','信用'],dd:19,rec:4,
+ tr:'1998 年 8 月俄羅斯債務違約。',
+ p:['LTCM 用 25 倍以上的槓桿做收斂套利','俄羅斯違約，資金逃向美債','價差不收斂反而擴大，LTCM 巨虧','Fed 協調 14 家銀行接手，並連續降息'],
+ s:['高槓桿避險基金','「低風險」模型假設流動性永遠存在'],
+ r:'Fed 出面協調民間救援，並降息三次。',
+ tw:'',l:'「低風險」策略加上高槓桿，遇到極端事件就是致命傷。'},
+{id:'2000',y:2000,n:'網路泡沫',ix:'Nasdaq 綜合指數',cat:['估值'],dd:78,rec:181,
+ tr:'2000 年 3 月 Nasdaq 見頂；Fed 在 1999～2000 年升息到 6.5%。',
+ p:['1995 年起網路熱潮，「新經濟」敘事','IPO 第一天就翻倍，市場不看獲利看點擊率','Fed 升息，大量新股解禁','沒有獲利的公司燒光資金倒閉','2001 年 911 和安隆會計醜聞雪上加霜'],
+ s:['CAPE 44.19 創史上最高','IPO 狂熱','「這次不一樣」','散戶當沖盛行'],
+ r:'Fed 從 2001 年起大幅降息到 1%，間接種下房市泡沫。',
+ tw:'加權指數從 10,393 跌到 3,411，約 -67%。',l:'產業趨勢是對的（網路確實改變了世界），價格卻可能是錯的。'},
+{id:'2008',y:2008,n:'全球金融海嘯',ix:'S&P 500',cat:['信用','槓桿'],dd:57,rec:65,
+ tr:'2008/9/15 雷曼兄弟破產。',
+ p:['2001 年後低利率，房價上漲','次級房貸被證券化（MBS、CDO），信評失靈','2004～06 年 Fed 升息，房價在 2006 年見頂','2007 年貝爾斯登旗下基金出事，次貸違約擴大','雷曼倒閉、AIG 被救、貨幣市場基金跌破面值，信用市場凍結'],
+ s:['房價所得比創高','家庭負債飆升','投資銀行槓桿 30 倍以上','殖利率曲線倒掛（2006～07）','信用利差開始擴大'],
+ r:'TARP 7,000 億美元紓困、零利率、量化寬鬆（QE）。',
+ tw:'加權指數從 9,859 跌到 3,955，約 -60%。',l:'危機出在銀行和信用體系時最嚴重。關鍵要看誰借了錢、誰持有風險。'},
+{id:'2011',y:2011,n:'歐債危機',ix:'S&P 500',cat:['信用'],dd:19,rec:10,
+ tr:'2010 年希臘財政造假曝光；2011 年 8 月美國債信遭降評。',
+ p:['歐元區單一利率，讓南歐能低成本借錢','金融海嘯後財政惡化','希臘、愛爾蘭、葡萄牙、西班牙、義大利相繼告急','2012 年 Draghi 宣示「不惜一切代價」穩住市場'],
+ s:['主權債利差擴大','銀行持有大量本國公債'],
+ r:'歐洲央行承諾無限量購債（OMT），危機止血。',
+ tw:'',l:'只要有央行願意當最後的買家，危機就能止血。'},
+{id:'2015',y:2015,n:'中國股災',ix:'上證綜合指數',cat:['槓桿'],dd:49,rec:null,
+ tr:'2015 年 6 月，監管機關清查場外配資。',
+ p:['2014～15 年政策鼓勵，官媒唱多','融資和場外配資暴增','清查配資，強制平倉','國家隊救市，大量股票停牌','2016 年 1 月熔斷機制上路四天就廢止'],
+ s:['新開戶數暴增','融資餘額飆升','政策唱多'],
+ r:'國家隊進場、限制賣出、大量停牌。2015 年 8 月人民幣貶值，引發全球震盪。',
+ tw:'',l:'靠槓桿推升的行情，去槓桿時跌得一樣快。多年未回到 2015 年高點。'},
+{id:'2020',y:2020,n:'新冠疫情崩盤',ix:'S&P 500',cat:['外部衝擊'],dd:34,rec:6,
+ tr:'2020 年 2～3 月新冠疫情，全球封城。',
+ p:['疫情擴散，各國封城','23 個交易日跌 34%，連美債都被拋售（現金為王）','Fed 無限量 QE、降到零利率，政府大規模紓困','8 月收復前高'],
+ s:['外部衝擊，事前幾乎沒有可以預測的估值訊號'],
+ r:'史上最快、規模最大的貨幣加財政救市。',
+ tw:'台股從 12,197 跌到 8,523，約 -30%，隨後大漲。',l:'外部衝擊加上快速大規模救市，走出 V 型反轉。'},
+{id:'2022',y:2022,n:'通膨升息熊市',ix:'S&P 500',cat:['通膨／升息','估值'],dd:25,rec:24,
+ tr:'通膨飆到 9.1%，Fed 一年內升息 4.25 個百分點。',
+ p:['疫情放水，迷因股、加密貨幣熱','通膨失控','Fed 從 2022 年 3 月起快速升息','高估值成長股和債券同時大跌（股債雙殺），FTX 倒閉','2023 年 3 月矽谷銀行倒閉'],
+ s:['通膨上升','零利率維持太久','SPAC、迷因股等投機熱'],
+ r:'Fed 持續升息，銀行危機則以存款全額保障止血。',
+ tw:'加權指數從 18,619 跌到 12,629，約 -32%。',l:'利率是資產的地心引力，股票和債券可以同時下跌。'},
+{id:'2024',y:2024,n:'日圓套利平倉',ix:'日經 225（約略）',cat:['槓桿','匯率／外債'],dd:25,rec:null,
+ tr:'2024/7/31 日銀升息，加上美國就業數據轉弱。',
+ p:['市場借低利日圓，投資高收益資產','日銀升息，日圓急升','套利交易被迫平倉','8/5 日經單日跌 12.4%，台股跌 8.4%'],
+ s:['日美利差極大','套利部位擁擠'],
+ r:'日銀副總裁表示不會在市場動盪時升息，市場隨即反彈。',
+ tw:'8/5 台股單日跌 8.4%。',l:'便宜資金的來源一改變，全球會同步去槓桿。'},
+{id:'2025',y:2025,n:'對等關稅衝擊',ix:'S&P 500',cat:['外部衝擊'],dd:19,rec:4,
+ tr:'2025/4/2 美國宣布全面「對等關稅」。',
+ p:['2/19 S&P 500 創高點','關稅不確定性升溫','4/2 宣布關稅，兩天市值大幅蒸發','4/9 宣布暫緩 90 天，股市單日大漲','6 月收復前高'],
+ s:['政策風險，事前有預告但市場低估了'],
+ r:'政策轉向（暫緩實施）就是最大的救市。',
+ tw:'4/7 台股單日跌約 9.7%，創史上最大單日跌點。',l:'政策造成的衝擊，可以來得快、去得也快。'}
+];
+
+const K='crashNotes.v1';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const recTxt=m=>m==null?'未收復／不定':m>=24?`約 ${Math.round(m/12)} 年`:`約 ${m} 個月`;
+
+let mode='y';
+const SORTS=[['y','依年代'],['dd','依跌幅'],['rec','依修復時間']];
+const sortEl=document.getElementById('sort');
+const drawBars=()=>{
+ sortEl.innerHTML=SORTS.map(([k,t])=>`<button class="chip" aria-pressed="${k===mode}" data-s="${k}">${t}</button>`).join('');
+ const a=[...C].sort((p,q)=>mode==='y'?p.y-q.y:mode==='dd'?q.dd-p.dd:(q.rec??999)-(p.rec??999));
+ document.getElementById('bars').innerHTML=a.map(c=>`<button class="row" data-go="${c.id}"><span class="t">${c.y}　${c.n}<small>${c.ix}</small></span><span class="trk"><span class="bar" style="display:block;width:${c.dd}%"></span></span><span class="v">-${c.dd}%<small>${recTxt(c.rec)}</small></span></button>`).join('');
+};
+sortEl.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){mode=b.dataset.s;drawBars()}});
+document.getElementById('bars').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const d=document.getElementById('f-'+b.dataset.go);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}});
+
+const CATS=['全部','槓桿','估值','信用','匯率／外債','通膨／升息','外部衝擊'];let cat='全部';
+const filt=document.getElementById('filt');
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const drawList=()=>{
+ filt.innerHTML=CATS.map(t=>`<button class="chip" aria-pressed="${t===cat}" data-c="${t}">${t}</button>`).join('');
+ const open=new Set([...document.querySelectorAll('details.f[open]')].map(d=>d.id));
+ const a=C.filter(c=>cat==='全部'||c.cat.includes(cat));
+ document.getElementById('list').innerHTML=a.map(c=>{const st=S[c.id]||{};return `<details class="f" id="f-${c.id}"${open.has('f-'+c.id)?' open':''}>
+ <summary><span class="yr">${c.y}</span><span class="nm">${c.n}${st.done?' <span class="chk">✓ 已研究</span>':''}<small>${c.ix}　${c.cat.map(t=>`<span class="tag">${t}</span>`).join('')}</small></span><span class="dv">-${c.dd}%</span></summary>
+ <div class="body">
+  <div><h3>導火線</h3><p>${c.tr}</p><h3 style="margin-top:14px">事前跡象</h3><ul>${li(c.s)}</ul></div>
+  <div><h3>過程</h3><ol>${li(c.p)}</ol></div>
+  <div><h3>政策回應</h3><p>${c.r}</p></div>
+  <div><h3>修復時間與台股</h3><p>回到前高：${recTxt(c.rec)}。${c.tw}</p></div>
+  <p class="full lesson">教訓：${c.l}</p>
+  <div class="full"><h3>我的研究筆記</h3><textarea data-n="${c.id}" placeholder="例如：和現在相似的地方、想再查的資料…"></textarea>
+  <label class="done"><input type="checkbox" data-d="${c.id}"${st.done?' checked':''}>已研究完這次危機</label></div>
+ </div></details>`}).join('');
+ document.querySelectorAll('textarea[data-n]').forEach(t=>{t.value=(S[t.dataset.n]||{}).note||''});
+ const n=C.filter(c=>(S[c.id]||{}).done).length;
+ document.getElementById('prog').textContent=`研究進度：${n} / ${C.length} 次危機已完成`;
+};
+filt.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawList()}});
+const list=document.getElementById('list');
+list.addEventListener('input',e=>{const t=e.target;if(t.dataset.n){(S[t.dataset.n]=S[t.dataset.n]||{}).note=t.value;save()}});
+list.addEventListener('change',e=>{const t=e.target;if(t.dataset.d){(S[t.dataset.d]=S[t.dataset.d]||{}).done=t.checked;save();drawList()}});
+
+drawBars();drawList();
+}
+</script>
+</body>
+</html>
